@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.39%2B-0f172a" height="20" alt="Antigravity 2.33-2.39+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.40%2B-0f172a" height="20" alt="Antigravity 2.33-2.40+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
@@ -325,6 +325,24 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.8
+
+**Yeni özellikler**
+- **usage** Kettu tarafından barındırılan Antigravity oturumlarını otomatik bulur ve kullanımı hesaplara göre ayırır (#612)
+- **update** `~/.gemini` bir dotfiles Git deposu olduğunda ortam değişkeni ile eklenti güncellemesine izin verir (#607, #616)
+
+**Düzeltmeler**
+- **ui** Yanıtlardaki tek tilde karakterlerinin (ör. sayı aralıkları) yanlışlıkla üstü çizili görünmesini önler, standart çift tilde üstü çizili biçimini korur (#618)
+- **perf** Boşta kalındığında kullanım önbelleği ve kota örnekleme dosyalarının tekrar tekrar baştan yazılmasını önler (#617)
+- **usage** Yeni Orca sürümlerindeki birden fazla oturum klasörünü tek kaynakta birleştirir ve geçmiş oturumları hesaplarına bağlar (#608, #609)
+- **composer** Yerel metin, kod ve günlük dosyaları yapıştırıldığında yerleşik sürükle bırak gibi yol referansına dönüştürür (#597)
+- **drafts** Gönderim doğrulamasını esnetir ve gönderilmiş mesajların yeniden doldurulmasını durdurarak hatalı uyarıları ve yinelenen taslakları azaltır (#606)
+- **translation** Düşünce çevirisinde kaynak metni izole eder ve saptırılmış çıktıları eleyerek önbelleğin bozulmasını önler (#604, #610)
+- **subagents** GPT-6.3 Astra için persistent düşünme düzeyini seçilebilir yapar ve hafif akıl yürütme algılamasına ekler (#605, #613)
+- **i18n** Özel sözlüğün (`custom-i18n.json`) ana ekran karşılama metni ve önerilerinde de çalışmasını sağlar (#614)
+- **windows** Windows kullanıcı adı ASCII dışı karakter veya parantez içerdiğinde işlem algılamanın başarısız olmasını düzeltir (#606, #615)
+- **privacy** Basic kimlik doğrulama başlıklarını ve gizli erişim anahtarlarını maskeler (#570, #571)
+
 ### v2.21.0-beta.7
 
 **Yeni özellikler**
@@ -350,6 +368,9 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 **Düzeltmeler**
 - **native** Antigravity 2.40.0 desteği eklendi. Güncellemeden sonra eklenti arayüzünün görünmeyip Antigravity penceresini beklerken takılı kalması düzeltildi (#573, PR #591)
 
+<details>
+<summary>v2.21.0-beta.5 / v2.20.0</summary>
+
 ### v2.21.0-beta.5
 
 **Yeni özellikler**
@@ -373,9 +394,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **outline** Satır içi düzenleme veya geri alma içeren sohbetlerde Genel Bakış ve kenar çubuğundaki gezinme noktalarının kayması düzeltildi (#561)
 - **quota** Çok sayıda örnek olduğunda haftalık kotanın %100 tahmininin çok düşük çıkması düzeltildi (#548)
 - **subagents** Harici alt ajanlar bağlam sıkıştırma ve hatalı araç çağrılarında yeniden denemeleri sınırlıyor; MCP ana makinesi beklenmedik şekilde kapansa da üst sohbet uyarılmaya devam ediyor (PR #543, PR #556)
-
-<details>
-<summary>v2.21.0-beta.4 / v2.20.0</summary>
 
 ### v2.21.0-beta.4
 

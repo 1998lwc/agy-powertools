@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT-Lizenz" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.39%2B-0f172a" height="20" alt="Antigravity 2.33-2.39+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.40%2B-0f172a" height="20" alt="Antigravity 2.33-2.40+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Plattform" />
   </p>
@@ -325,6 +325,24 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.8
+
+**Neue Funktionen**
+- **usage** Erkennt von Kettu verwaltete Antigravity-Sitzungen automatisch und ordnet die Nutzung den jeweiligen Konten zu (#612)
+- **update** Ermöglicht Plugin-Updates per Umgebungsvariable, wenn `~/.gemini` ein Git-Dotfiles-Repository ist (#607, #616)
+
+**Fehlerbehebungen**
+- **ui** Verhindert, dass einzelne Tilden in Antworten (z. B. Zahlenbereiche) als durchgestrichen dargestellt werden, während doppelte Tilden erhalten bleiben (#618)
+- **perf** Vermeidet wiederholtes vollständiges Neuschreiben von Nutzungs-Cache und Kontingent-Stichproben im Leerlauf (#617)
+- **usage** Fasst mehrere Sitzungsordner neuerer Orca-Versionen zu einer Quelle zusammen und ordnet frühere Sitzungen ihren Konten zu (#608, #609)
+- **composer** Wandelt lokal eingefügte Text-, Code- und Log-Dateien wie beim nativen Drag-and-Drop in Pfadverweise um (#597)
+- **drafts** Lockert die Versandprüfung und verhindert stilles Wiedereinfügen gesendeter Nachrichten, um falsche Warnungen und doppelte Entwürfe zu vermeiden (#606)
+- **translation** Isoliert den Quelltext der Denkprozess-Übersetzung und verwirft fehlgeleitete Ausgaben, damit der Cache sauber bleibt (#604, #610)
+- **subagents** Erlaubt die Auswahl der persistent-Denkstufe für GPT-6.3 Astra und erkennt das Modell bei der automatischen leichten Stufe (#605, #613)
+- **i18n** Wendet eigene Übersetzungen (`custom-i18n.json`) nun auch auf Begrüßungen und Vorschläge der Startseite an (#614)
+- **windows** Behebt die Prozesserkennung, wenn der Windows-Benutzername Nicht-ASCII-Zeichen oder Klammern enthält (#606, #615)
+- **privacy** Schwärzt Basic-Authentifizierungsheader und geheime Zugriffsschlüssel (#570, #571)
+
 ### v2.21.0-beta.7
 
 **Neue Funktionen**
@@ -350,6 +368,9 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 **Fehlerbehebungen**
 - **native** Unterstützung für Antigravity 2.40.0. Nach dem Update erscheint die Plugin-Oberfläche wieder, statt beim Warten auf das Antigravity-Fenster hängen zu bleiben (#573, PR #591)
 
+<details>
+<summary>v2.21.0-beta.5 / v2.20.0</summary>
+
 ### v2.21.0-beta.5
 
 **Neue Funktionen**
@@ -373,9 +394,6 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **outline** Navigationspunkte in der Übersicht und der Seitenleiste sitzen bei Chats mit Inline-Bearbeitungen oder Zurücksetzungen wieder richtig (#561)
 - **quota** Die Schätzung für 100 % des Wochenkontingents fällt bei vielen Messpunkten nicht mehr viel zu niedrig aus (#548)
 - **subagents** Externe Subagenten wiederholen Kontextverdichtung und fehlerhafte Werkzeugaufrufe nur noch begrenzt, und der übergeordnete Chat wird auch nach einem unerwarteten Ende des MCP-Hosts geweckt (PR #543, PR #556)
-
-<details>
-<summary>v2.21.0-beta.4 / v2.20.0</summary>
 
 ### v2.21.0-beta.4
 
