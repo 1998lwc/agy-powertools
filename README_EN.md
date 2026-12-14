@@ -325,6 +325,15 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.9
+
+**Features**
+- **quota** Add a collapsible plan quota history bar chart to the Accounts & Quota page, showing the last cycle estimate when collapsed and weekly or 5-hour cost and token estimates when expanded (#620)
+
+**Bug Fixes**
+- **macos** Keep remote debugging and proxy launch arguments intact when automatically relaunching or switching accounts on macOS to prevent repeated restarts (#623)
+- **perf** Pause the composer working beam animation when the tab is hidden, scrolled out of view, or unfocused, and respect the configured frame rate limit to lower GPU usage (#625)
+
 ### v2.21.0-beta.8
 
 **Features**
@@ -363,13 +372,13 @@ The extensions below are maintained and published independently by community aut
 - **drafts** Prevent stale drafts from replacing newer or deleted drafts, keep the last save for long inputs and allow manual recovery when delivery is uncertain (#580)
 - **prompts** Protect unreadable prompt libraries, avoid accidental actions during text composition and show the actual import count (#577)
 
+<details>
+<summary>v2.21.0-beta.6 / v2.20.0</summary>
+
 ### v2.21.0-beta.6
 
 **Bug Fixes**
 - **native** Support Antigravity 2.40.0. Fix the plugin UI not appearing and getting stuck waiting for the Antigravity window after the upgrade (#573, PR #591)
-
-<details>
-<summary>v2.21.0-beta.5 / v2.20.0</summary>
 
 ### v2.21.0-beta.5
 

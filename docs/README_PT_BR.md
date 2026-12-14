@@ -325,6 +325,15 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.9
+
+**Novos recursos**
+- **quota** Adiciona um gráfico de barras recolhível de histórico de cota na página Contas e cota, exibindo a estimativa do ciclo anterior quando recolhido e comparações semanais ou de 5 horas em custo e tokens quando expandido (#620)
+
+**Correções**
+- **macos** Preserva os argumentos de depuração e proxy ao reiniciar automaticamente ou trocar de conta no macOS para evitar reinicializações repetidas (#623)
+- **perf** Pausa a animação luminosa do campo de entrada quando a aba está oculta, fora da tela ou sem foco e respeita o limite de quadros por segundo para reduzir o uso de GPU (#625)
+
 ### v2.21.0-beta.8
 
 **Novos recursos**
@@ -363,13 +372,13 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **drafts** Rascunhos antigos não substituem os novos nem reaparecem após a exclusão. Textos longos mantêm a última cópia salva e permitem recuperação manual quando o envio é incerto (#580)
 - **prompts** Proteção de bibliotecas de prompts ilegíveis, prevenção de confirmações acidentais ao digitar e exibição da contagem real de importações (#577)
 
+<details>
+<summary>v2.21.0-beta.6 / v2.20.0</summary>
+
 ### v2.21.0-beta.6
 
 **Correções**
 - **native** Compatibilidade com o Antigravity 2.40.0. Depois de atualizar, a interface do plugin volta a aparecer em vez de ficar esperando a janela do Antigravity (#573, PR #591)
-
-<details>
-<summary>v2.21.0-beta.5 / v2.20.0</summary>
 
 ### v2.21.0-beta.5
 

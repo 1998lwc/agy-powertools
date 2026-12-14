@@ -325,6 +325,15 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.9
+
+**Yeni özellikler**
+- **quota** Hesaplar ve kota sayfasına katlanabilir plan kotası geçmişi çubuk grafiği eklendi; kapalıyken önceki dönem tahminini, açıldığında haftalık veya 5 saatlik maliyet ve token tahminlerini gösterir (#620)
+
+**Düzeltmeler**
+- **macos** macOS üzerinde otomatik yeniden başlatma veya hesap değiştirme sırasında hata ayıklama portu ve proxy başlatma parametrelerinin kaybolup tekrar eden yeniden başlatmalara yol açması giderildi (#623)
+- **perf** Sekme gizlendiğinde, görünüm dışına kaydırıldığında veya pencere odağı kaybolduğunda giriş alanı ışık animasyonu duraklatılır ve kare hızı sınırına uyularak GPU kullanımı azaltılır (#625)
+
 ### v2.21.0-beta.8
 
 **Yeni özellikler**
@@ -363,13 +372,13 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **drafts** Eski taslaklar yenilerinin üzerine yazılmaz ve silindikten sonra geri gelmez. Uzun metinlerde son kayıt korunur, gönderim belirsizse elle kurtarılabilir (#580)
 - **prompts** Okunamayan istem kitaplıkları korunur, yazarken yanlışlıkla onaylama önlenir ve içe aktarılan gerçek sayı gösterilir (#577)
 
+<details>
+<summary>v2.21.0-beta.6 / v2.20.0</summary>
+
 ### v2.21.0-beta.6
 
 **Düzeltmeler**
 - **native** Antigravity 2.40.0 desteği eklendi. Güncellemeden sonra eklenti arayüzünün görünmeyip Antigravity penceresini beklerken takılı kalması düzeltildi (#573, PR #591)
-
-<details>
-<summary>v2.21.0-beta.5 / v2.20.0</summary>
 
 ### v2.21.0-beta.5
 

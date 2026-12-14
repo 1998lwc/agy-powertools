@@ -325,6 +325,15 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.9
+
+**Nuevas funciones**
+- **quota** Añade un gráfico de barras plegable de historial de cuota en la página Cuentas y cuota, mostrando la estimación del ciclo anterior al estar plegado y las estimaciones semanales o de 5 horas en coste y tokens al desplegarlo (#620)
+
+**Correcciones**
+- **macos** Mantiene los argumentos de depuración y proxy al reiniciar automáticamente o cambiar de cuenta en macOS para evitar reinicios repetidos (#623)
+- **perf** Pausa la animación de luz del cuadro de entrada cuando la pestaña está oculta, fuera de vista o sin foco y respeta el límite de fotogramas para reducir el uso de GPU (#625)
+
 ### v2.21.0-beta.8
 
 **Nuevas funciones**
@@ -363,13 +372,13 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **drafts** Los borradores antiguos no sobrescriben los nuevos ni reaparecen tras borrarlos. Se conserva el último guardado de textos largos y se permite la recuperación manual si el envío es incierto (#580)
 - **prompts** Se protegen las bibliotecas de instrucciones ilegibles, se evitan acciones accidentales al escribir y se muestra el total importado (#577)
 
+<details>
+<summary>v2.21.0-beta.6 / v2.20.0</summary>
+
 ### v2.21.0-beta.6
 
 **Correcciones**
 - **native** Compatibilidad con Antigravity 2.40.0. Tras actualizar, la interfaz del plugin vuelve a aparecer en lugar de quedarse esperando la ventana de Antigravity (#573, PR #591)
-
-<details>
-<summary>v2.21.0-beta.5 / v2.20.0</summary>
 
 ### v2.21.0-beta.5
 

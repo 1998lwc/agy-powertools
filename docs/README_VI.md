@@ -325,6 +325,15 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.9
+
+**Tính năng mới**
+- **quota** Thêm biểu đồ cột lịch sử hạn mức gói có thể thu gọn trong trang Tài khoản và hạn mức, mặc định thu gọn hiển thị ước tính chu kỳ trước và khi mở rộng cho phép so sánh chi phí cùng số token theo tuần hoặc theo 5 giờ (#620)
+
+**Sửa lỗi**
+- **macos** Giữ nguyên tham số cổng gỡ lỗi và proxy khi tự khởi động lại hoặc chuyển tài khoản trên macOS để tránh vòng lặp khởi động lại (#623)
+- **perf** Tạm dừng hiệu ứng ánh sáng ở ô nhập khi thẻ bị ẩn, cuộn ra khỏi khung nhìn hoặc cửa sổ mất tiêu điểm và tuân thủ giới hạn tốc độ khung hình để giảm tải GPU (#625)
+
 ### v2.21.0-beta.8
 
 **Tính năng mới**
@@ -363,13 +372,13 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **drafts** Bản nháp cũ không ghi đè bản mới hoặc xuất hiện lại sau khi xóa. Giữ bản lưu cuối khi văn bản quá dài và cho phép khôi phục thủ công nếu chưa rõ trạng thái gửi (#580)
 - **prompts** Bảo vệ thư viện câu lệnh không đọc được, tránh thao tác nhầm khi nhập chữ và hiển thị số mục thực sự đã nhập (#577)
 
+<details>
+<summary>v2.21.0-beta.6 / v2.20.0</summary>
+
 ### v2.21.0-beta.6
 
 **Sửa lỗi**
 - **native** Hỗ trợ Antigravity 2.40.0. Sửa lỗi giao diện plugin không hiện và bị kẹt ở bước chờ cửa sổ Antigravity sau khi cập nhật (#573, PR #591)
-
-<details>
-<summary>v2.21.0-beta.5 / v2.20.0</summary>
 
 ### v2.21.0-beta.5
 

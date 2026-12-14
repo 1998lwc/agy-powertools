@@ -325,6 +325,15 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.9
+
+**Neue Funktionen**
+- **quota** Einklappbares Balkendiagramm zum Kontingentverlauf auf der Seite Konten und Kontingent hinzugefügt, das eingeklappt den letzten Zyklus und aufgeklappt Wochen- oder 5-Stunden-Schätzungen für Kosten und Token zeigt (#620)
+
+**Fehlerbehebungen**
+- **macos** Behält Debug-Port- und Proxy-Startparameter beim automatischen Neustart oder Kontowechsel unter macOS bei, um wiederholte Neustarts zu verhindern (#623)
+- **perf** Pausiert die Leuchtanimation im Eingabefeld bei ausgeblendetem Tab, außerhalb des sichtbaren Bereichs oder ohne Fensterfokus und hält das Bildratenlimit ein, um die GPU-Last zu senken (#625)
+
 ### v2.21.0-beta.8
 
 **Neue Funktionen**
@@ -363,13 +372,13 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **drafts** Alte Entwürfe überschreiben keine neueren und kehren nach dem Löschen nicht zurück. Bei zu langen Eingaben bleibt der letzte Stand erhalten, bei unklarem Versand ist eine manuelle Wiederherstellung möglich (#580)
 - **prompts** Schutz vor dem Überschreiben unlesbarer Prompt-Sammlungen, keine versehentliche Bestätigung bei der Texteingabe und korrekte Importanzahl (#577)
 
+<details>
+<summary>v2.21.0-beta.6 / v2.20.0</summary>
+
 ### v2.21.0-beta.6
 
 **Fehlerbehebungen**
 - **native** Unterstützung für Antigravity 2.40.0. Nach dem Update erscheint die Plugin-Oberfläche wieder, statt beim Warten auf das Antigravity-Fenster hängen zu bleiben (#573, PR #591)
-
-<details>
-<summary>v2.21.0-beta.5 / v2.20.0</summary>
 
 ### v2.21.0-beta.5
 
