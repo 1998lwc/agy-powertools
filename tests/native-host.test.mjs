@@ -1679,3 +1679,17 @@ test('Issue #470: settings.set/reset/import broadcasts syncSettings to all Hub w
   assert.match(swarmAddedScripts[3].source, /globalThis\.__agyLocalization\?\.apply\("en",false\)/);
   assert.ok(swarmRemovedScripts.includes(beforeImportSwarmId));
 });
+
+test('WSL revealUri validates before requesting host fallback and keeps SSH blocked', async t => {
+  const options = { wsl: true };
+  const { rpc, localFile } = await startHost(t, {
+    platform: 'linux', options, evaluateProbe: () => ({ result: { value: { isHub: true } } })
+  });
+  const uri = pathToFileURL(localFile).href;
+  assert.deepEqual(await rpc('file.revealUri', `${uri}:12:3`), { ok: true, path: localFile, uri: '' });
+  assert.match((await rpc('file.revealUri', `${uri}.missing`)).error, /不存在/);
+  const ssh = await startHost(t, {
+    platform: 'linux', options, evaluateProbe: () => ({ result: { value: { isHub: true, sshKind: 'ssh' } } })
+  });
+  for (const method of ['file.revealUri', 'file.reveal']) assert.match((await ssh.rpc(method, uri)).error, /SSH/);
+});
