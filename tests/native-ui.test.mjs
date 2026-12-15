@@ -6006,6 +6006,7 @@ test('PR #102 & macOS direct-launch RPCs: native-host guards quota attribution a
       portFile,
       dataDir,
       platform: 'darwin',
+      env: {},
       home: dataDir,
       accountsStore: fakeAccounts,
       macLauncher: {
@@ -6129,6 +6130,7 @@ test('account.observe records local quota identity without extra RPCs and valida
       portFile,
       dataDir,
       platform: 'darwin',
+      env: {},
       home: dataDir,
       accountsStore: fakeAccounts,
       parseSessionData: () => ({}),
