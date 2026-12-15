@@ -5624,6 +5624,7 @@ test('PR #102 & macOS direct-launch RPCs: native-host guards quota attribution a
       portFile,
       dataDir,
       platform: 'darwin',
+      env: {},
       home: '/Users/demo',
       accountsStore: fakeAccounts,
       macLauncher: {
