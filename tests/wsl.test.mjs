@@ -711,3 +711,15 @@ test('Issue #518: WSL2 with appendWindowsPath = false resolves cmd.exe, where.ex
   });
   assert.equal(nodeRt.command, '/win/c/Program Files/nodejs/node.exe');
 });
+
+test('WSL conversion preserves UNC names and distinguishes drive roots from unmapped Linux paths', () => {
+  const path = '/home/dev/资料 #50%.txt';
+  const unc = String.raw`\\wsl.localhost\Ubuntu\home\dev\资料 #50%.txt`;
+  const calls = [];
+  const runSpawn = (...args) => { calls.push(args); return { status: 0, stdout: `${unc}\n` }; };
+  assert.equal(wslPathToWindows(path, { runSpawn }), unc);
+  assert.deepEqual(calls[0].slice(0, 2), ['wslpath', ['-w', path]]);
+  const missing = { runSpawn: () => { throw new Error('ENOENT'); }, readProcMounts: () => '' };
+  assert.equal(wslPathToWindows(path, missing), '');
+  assert.equal(wslPathToWindows('/mnt/d', missing), 'D:\\');
+});
