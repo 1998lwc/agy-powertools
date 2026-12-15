@@ -6033,3 +6033,47 @@ test('dead host reconciliation skips unsafe IDs in both legacy worker lists befo
   assert.deepEqual(readdirSync(sessionsDir), []);
   assert.deepEqual(readdirSync(workersDir).sort(), ['live-status', 'live-status.json', 'sessions']);
 });
+
+test('direct worker restores measured input from disk and charges only subsequent growth', async t => {
+  const { dir, clean } = makeTempDir();
+  t.after(clean);
+  const sessionId = 'ext_measurement1234';
+  const read = () => JSON.parse(readFileSync(join(dir, 'external-workers', 'sessions', `${sessionId}.json`)));
+  let summaries = 0;
+  let calls = 0;
+  let overflow = false;
+  const run = (resumeSession, prompt, contextWindow = 1_000_000) => runDirectWorker({
+    dataDir: dir, cwd: dir, target: 'fixture::large', sessionId, resumeSession, prompt, contextWindow,
+    resolvedProvider: { ok: true, model: 'large', protocol: 'openai', baseUrl: 'https://fixture.example' },
+    summarizeFn: async () => { summaries++; return 'History'; },
+    completeAgentTurnFn: async () => {
+      calls++;
+      if (overflow) {
+        overflow = false;
+        throw Object.assign(new Error('input too long'), { status: 400 });
+      }
+      return { text: 'done', usage: { inputTokens: 560_000, outputTokens: 2 } };
+    }
+  });
+  const messages = [{ role: 'user', content: 'start' }, ...['x'.repeat(2_150_000), 'recent', 'latest']
+    .map(content => ({ role: 'assistant', content }))];
+  await run({ messages }, 'measure', 2_000_000);
+  const saved = read();
+  const baseline = saved.contextMeasurement;
+  assert.equal(baseline.tokens, 560_000);
+  assert.ok(baseline.raw >= 860_000 && baseline.raw < 880_000);
+  assert.equal(baseline.count, saved.messages.length - 1);
+  assert.equal(baseline.model, 'large');
+  assert.equal(baseline.protocol, 'openai');
+  await run(saved, 'continue');
+  assert.equal(summaries, 0);
+  assert.equal(calls, 2);
+  await run(saved, 'z'.repeat(800_000));
+  assert.ok(summaries > 0 && summaries < 30);
+  assert.ok(read().compactions[0].beforeTokens >= 880_000);
+  assert.equal(read().contextMeasurement.revision, 1);
+  overflow = true;
+  await run(saved, 'provider rejects');
+  assert.equal(calls, 5);
+  assert.equal(read().compactions[0].reason, 'overflow');
+});
