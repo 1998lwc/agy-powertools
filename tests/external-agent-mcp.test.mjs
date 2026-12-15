@@ -12,6 +12,20 @@ import { createExternalAgentService } from '../lib/external-agent.mjs';
 import { createOrUpdateBatch, evaluateBatchWakeup, readBatch, reconcileDeadWorkerBatches, recordOwnerClaim } from '../lib/external-wakeup.mjs';
 import { appendMcpErrorLog, createExternalAgentMcpServer, MCP_ERROR_LOG_MAX_BYTES } from '../scripts/external-agent-mcp.mjs';
 
+function isolatedChildEnv(dataDir) {
+  const env = { ...process.env, PLUGIN_DATA: dataDir };
+  for (const key of [
+    'ANTIGRAVITY_CONVERSATION_ID',
+    'ANTIGRAVITY_AGENTAPI_EXE',
+    'ANTIGRAVITY_LS_ADDRESS',
+    'ANTIGRAVITY_CSRF_TOKEN',
+    'ANTIGRAVITY_TRAJECTORY_ID'
+  ]) {
+    delete env[key];
+  }
+  return env;
+}
+
 test('MCP stdio shutdown cancels an in-flight call and its worker without clobbering another process', { timeout: 10_000 }, async t => {
   const dataDir = mkdtempSync(join(tmpdir(), 'agy-mcp-shutdown-'));
   const cwd = join(dataDir, 'workspace');
@@ -58,7 +72,7 @@ test('MCP stdio shutdown cancels an in-flight call and its worker without clobbe
   const startWorker = waitMs => {
     const entry = fileURLToPath(new URL('../scripts/external-agent-mcp.mjs', import.meta.url));
     const child = spawn(process.execPath, [entry], {
-      env: { ...process.env, PLUGIN_DATA: dataDir },
+      env: isolatedChildEnv(dataDir),
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true
     });
@@ -938,7 +952,7 @@ test('MCP stdio host survives transport faults and keeps armed batches recoverab
   `);
   child = fork(entry, {
     execArgv: ['--import', preload],
-    env: { ...process.env, PLUGIN_DATA: dataDir },
+    env: isolatedChildEnv(dataDir),
     silent: true
   });
   closed = once(child, 'close');
