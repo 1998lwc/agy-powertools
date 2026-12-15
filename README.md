@@ -204,6 +204,8 @@ sh ./install.sh
 
 覆盖安装会保留已有设置，不会强制退出客户端。重启 Antigravity 后，左侧栏出现 **Powertools** 即可使用。macOS 正常打开原版客户端若未检测到调试端口，插件会自动带参数重启一次，也可在设置页「系统与维护」生成 `~/Applications/Antigravity (Powertools).app` 直启启动器（因 macOS 按 Bundle ID 关联 Dock 图标，固定启动器后原版应用会另占一个运行图标；不需要时可在设置页点击「删除启动图标」或直接移入废纸篓）。
 
+升级后首次启动时，Powertools 会自动将已启用来源的用量缓存迁移到 `db-events-cache.sqlite` 和 `usage-history-cache.sqlite`。迁移成功后，原 JSON 文件会保留为 `*.json.migrated.bak` 备份，供不支持 SQLite 的环境读取。若迁移中断或目录只读，后续启动或刷新时会重试。原始会话数据库不受影响。
+
 ### 更新与卸载
 
 - **应用内更新**：前往 **Powertools -> 设置 -> 关于 -> 检查更新**，点击 **立即更新**；安装包经过 SHA-256 校验，启动异常会自动回滚旧版。
