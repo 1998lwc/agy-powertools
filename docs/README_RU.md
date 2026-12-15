@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.40%2B-0f172a" height="20" alt="Antigravity 2.33-2.40+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.41%2B-0f172a" height="20" alt="Antigravity 2.33-2.41+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
@@ -325,6 +325,12 @@ sh ./install.sh
 
 ## История изменений
 
+### v2.21.0-beta.10
+
+**Исправления**
+- **native** Добавлена поддержка Antigravity 2.41.0 и 2.41.1: восстановлена работа всплывающих подсказок и списка диалогов в боковой панели, из-за сбоя которых интерфейс плагина не загружался (#648, #660, PR #651, PR #653)
+- **stability** Остановлена повторная инъекция скрипта интерфейса после ошибки совместимости, чтобы избежать роста потребления памяти и падения клиента (#661, PR #662)
+
 ### v2.21.0-beta.9
 
 **Новые возможности**
@@ -352,6 +358,9 @@ sh ./install.sh
 - **windows** Исправлено определение процессов, если имя пользователя Windows содержит не-ASCII символы или скобки (#606, #615)
 - **privacy** Добавлено маскирование заголовков авторизации Basic и секретных ключей доступа (#570, #571)
 
+<details>
+<summary>v2.21.0-beta.7 / v2.20.0</summary>
+
 ### v2.21.0-beta.7
 
 **Новые возможности**
@@ -371,9 +380,6 @@ sh ./install.sh
 - **ui** Цифры внизу не смещаются, подсветка боковой панели учитывает цвет темы, размер текста статистики совпадает с меню приложения (#569, #596, #601)
 - **drafts** Старые черновики не заменяют новые и не появляются после удаления. Для длинного текста сохраняется последняя копия, при неизвестном результате отправки доступно ручное восстановление (#580)
 - **prompts** Защищены нечитаемые библиотеки промптов, устранены случайные подтверждения при вводе и исправлен счётчик импорта (#577)
-
-<details>
-<summary>v2.21.0-beta.6 / v2.20.0</summary>
 
 ### v2.21.0-beta.6
 

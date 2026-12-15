@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.40%2B-0f172a" height="20" alt="Antigravity 2.33-2.40+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.41%2B-0f172a" height="20" alt="Antigravity 2.33-2.41+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
@@ -325,6 +325,12 @@ sh ./install.sh
 
 ## 更新日誌
 
+### v2.21.0-beta.10
+
+**問題修復**
+- **native** 適配 Antigravity 2.41.0 與 2.41.1，修復升級後懸浮提示與側欄對話清單入口失效、外掛介面無法載入的問題 (#648, #660, PR #651, PR #653)
+- **stability** 遇到版本不相容時停止背景反覆重裝介面指令碼，避免外掛介面無法載入後導致用戶端記憶體持續上升甚至崩潰 (#661, PR #662)
+
 ### v2.21.0-beta.9
 
 **新功能**
@@ -352,6 +358,9 @@ sh ./install.sh
 - **windows** 修復 Windows 使用者名稱包含中文或括號時處理程序偵測失敗的問題 (#606, #615)
 - **privacy** 補充對請求標頭認證資訊與存取金鑰的脫敏處理 (#570, #571)
 
+<details>
+<summary>v2.21.0-beta.7 / v2.20.0</summary>
+
 ### v2.21.0-beta.7
 
 **新功能**
@@ -371,9 +380,6 @@ sh ./install.sh
 - **ui** 修正底欄數字跳動和側欄流光未跟隨主題色的問題，統計視窗字級與原生選單一致 (#569, #596, #601)
 - **drafts** 舊草稿不再覆寫新稿或在刪除後重現，超長輸入保留上次儲存的草稿，傳送結果不明時可手動還原 (#580)
 - **prompts** 保護無法讀取的提示詞庫，避免輸入法選字時誤觸操作，匯入後顯示實際數量 (#577)
-
-<details>
-<summary>v2.21.0-beta.6 / v2.20.0</summary>
 
 ### v2.21.0-beta.6
 

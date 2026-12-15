@@ -8,7 +8,7 @@
     <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
     <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
     <a href="../LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.40%2B-0f172a" height="20" alt="Antigravity 2.33-2.40+" />
+    <img src="https://img.shields.io/badge/Antigravity-2.33--2.41%2B-0f172a" height="20" alt="Antigravity 2.33-2.41+" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
@@ -325,6 +325,12 @@ sh ./install.sh
 
 ## 変更履歴
 
+### v2.21.0-beta.10
+
+**不具合修正**
+- **native** Antigravity 2.41.0 および 2.41.1 に対応し、アップデート後にツールチップやサイドバー会話一覧の連携が切れてプラグイン画面が読み込まれない不具合を修正 (#648, #660, PR #651, PR #653)
+- **stability** 互換性エラー発生後に画面スクリプトの再注入を繰り返さないようにし、読み込み失敗時のメモリ増加やクラッシュを防止 (#661, PR #662)
+
 ### v2.21.0-beta.9
 
 **新機能**
@@ -352,6 +358,9 @@ sh ./install.sh
 - **windows** Windows のユーザー名に日本語や括弧が含まれる場合にプロセス検出が失敗する問題を修正しました (#606, #615)
 - **privacy** Basic 認証ヘッダーとシークレットアクセスキーのマスク処理を追加しました (#570, #571)
 
+<details>
+<summary>v2.21.0-beta.7 / v2.20.0</summary>
+
 ### v2.21.0-beta.7
 
 **新機能**
@@ -371,9 +380,6 @@ sh ./install.sh
 - **ui** 下部の数値の位置を安定させ、サイドバーにテーマ色を反映し、統計の文字サイズを標準メニューに合わせました (#569, #596, #601)
 - **drafts** 古い下書きによる上書きや削除後の復活を防ぎ、長すぎる入力では直前の保存内容を維持します。送信結果が不明な場合は手動で復元できます (#580)
 - **prompts** 読み込めないプロンプト集を保護し、変換確定時の誤操作を防ぎ、実際に取り込んだ件数を表示します (#577)
-
-<details>
-<summary>v2.21.0-beta.6 / v2.20.0</summary>
 
 ### v2.21.0-beta.6
 
