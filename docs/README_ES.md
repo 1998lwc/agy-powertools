@@ -327,6 +327,27 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.11
+
+**Nuevas funciones**
+- **ui** Muestra estadísticas por turno (modelo, tokens, tasa de caché y coste estimado) en el pie de las respuestas de conversaciones secundarias (#657, PR #628)
+
+**Correcciones**
+- **perf** Guarda las cachés de uso y eventos de forma incremental en una base de datos local en lugar de reescribir archivos completos en cada solicitud, con migración automática y copia de respaldo (#658, PR #659)
+- **accounts** Admite el formato unificado de credenciales de Antigravity 2.40+ en entornos locales, SSH y WSL2 (PR #655)
+- **accounts** Detecta los cambios de cuenta locales sin depender de consultas de cuota para evitar mezclar el uso entre cuentas (#632, PR #633)
+- **ui** Deja de abrir automáticamente la capa de Resumen sobre el chat al cambiar de conversación en ventanas estrechas o divididas (#654, PR #664)
+- **ui** Mantiene estables la altura de fila y el estilo del grupo de conversaciones activas y no leídas en la barra lateral al desplazar listas largas (PR #630)
+- **composer** Reutiliza la predicción de intención ya lista al volver a hacer clic en el campo de entrada en lugar de recalcularla (#652)
+- **subagents** Conserva el tamaño de contexto medido al reanudar sesiones largas de subagentes externos para evitar compactaciones innecesarias y acelera las compactaciones grandes con resúmenes en paralelo acotados (#634)
+- **subagents** Conserva el aviso al alcanzar el límite de pasos en subagentes externos y muestra la duración de la ejecución actual al reanudar en lugar del tiempo acumulado (#635, PR #639)
+- **update** Mejora las actualizaciones integradas en Windows conservando el entorno de respaldo, respetando las variables de proxy y ampliando los tiempos de espera de descarga en redes lentas (#626, PR #631)
+- **windows** Corrige fallos en los ganchos de reactivación en segundo plano de Windows y repara automáticamente los antiguos al iniciar (PR #629)
+- **wsl** Abre la carpeta correspondiente en el Explorador de Windows al usar Mostrar en carpeta desde WSL (#650)
+- **ssh** Amplía el tiempo de espera para actualizar estadísticas remotas por SSH y agrupa solicitudes concurrentes duplicadas para reducir errores falsos (#636)
+- **macos** Evita tratar ventanas locales de macOS como sesiones remotas SSH cuando heredan variables SSH del terminal (PR #663)
+- **i18n** Mejora las etiquetas en chino e inglés para distinguir acciones de worktree y conversación, y corrige traducciones de respaldo y formas en plural (PR #641, PR #642)
+
 ### v2.21.0-beta.10
 
 **Correcciones**
@@ -341,6 +362,9 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 **Correcciones**
 - **macos** Mantiene los argumentos de depuración y proxy al reiniciar automáticamente o cambiar de cuenta en macOS para evitar reinicios repetidos (#623)
 - **perf** Pausa la animación de luz del cuadro de entrada cuando la pestaña está oculta, fuera de vista o sin foco y respeta el límite de fotogramas para reducir el uso de GPU (#625)
+
+<details>
+<summary>v2.21.0-beta.8 / v2.20.0</summary>
 
 ### v2.21.0-beta.8
 
@@ -359,9 +383,6 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **i18n** Aplica el diccionario personalizado (`custom-i18n.json`) a los saludos y sugerencias de la pantalla de inicio (#614)
 - **windows** Corrige la detección de procesos cuando el nombre de usuario de Windows incluye caracteres no ASCII o paréntesis (#606, #615)
 - **privacy** Oculta los encabezados de autenticación Basic y las claves secretas de acceso (#570, #571)
-
-<details>
-<summary>v2.21.0-beta.7 / v2.20.0</summary>
 
 ### v2.21.0-beta.7
 

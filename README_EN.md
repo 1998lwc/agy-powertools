@@ -327,6 +327,27 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.11
+
+**Features**
+- **ui** Display per-turn footer statistics (model, tokens, cache ratio and estimated cost) inside side conversations (#657, PR #628)
+
+**Bug Fixes**
+- **perf** Store usage and event caches incrementally in a local database instead of rewriting full cache files on every new request, with automatic migration and backup of legacy files (#658, PR #659)
+- **accounts** Support the unified sign-in credential format introduced in Antigravity 2.40+ across local, SSH and WSL2 environments (PR #655)
+- **accounts** Track local account switches without relying on quota refresh requests, preventing usage from being attributed to the wrong account (#632, PR #633)
+- **ui** Stop automatically opening the Overview overlay over chat content when switching conversations in narrow or split windows (#654, PR #664)
+- **ui** Keep row heights and styling steady for the sidebar running and unread monitor group while scrolling long conversation lists (PR #630)
+- **composer** Reuse an already ready intent prediction when clicking back into the composer instead of recomputing and replacing it (#652)
+- **subagents** Preserve the measured context size when resuming long external subagent sessions to avoid unnecessary compaction, and speed up large compactions with bounded parallel summarization (#634)
+- **subagents** Preserve the step-limit notice when an external subagent hits its step cap and report the current run duration instead of cumulative session time when resuming (#635, PR #639)
+- **update** Improve Windows in-app update reliability by preserving runtime fallback, honoring environment proxy settings and extending slow-network download timeouts (#626, PR #631)
+- **windows** Fix Windows background wakeup hook failures and automatically repair older wakeup hooks on startup (PR #629)
+- **wsl** Open the corresponding Windows directory in File Explorer when revealing files from a WSL environment (#650)
+- **ssh** Extend the timeout for SSH remote statistics refreshes and merge duplicate concurrent requests to reduce false remote errors (#636)
+- **macos** Stop treating local macOS desktop windows as SSH remote sessions when terminal SSH environment variables are inherited (PR #663)
+- **i18n** Refine Chinese and English interface labels to clarify worktree and conversation actions, and fix missing translation fallbacks and plural forms (PR #641, PR #642)
+
 ### v2.21.0-beta.10
 
 **Bug Fixes**
@@ -341,6 +362,9 @@ The extensions below are maintained and published independently by community aut
 **Bug Fixes**
 - **macos** Keep remote debugging and proxy launch arguments intact when automatically relaunching or switching accounts on macOS to prevent repeated restarts (#623)
 - **perf** Pause the composer working beam animation when the tab is hidden, scrolled out of view, or unfocused, and respect the configured frame rate limit to lower GPU usage (#625)
+
+<details>
+<summary>v2.21.0-beta.8 / v2.20.0</summary>
 
 ### v2.21.0-beta.8
 
@@ -359,9 +383,6 @@ The extensions below are maintained and published independently by community aut
 - **i18n** Apply custom dictionary overrides (`custom-i18n.json`) to home screen greetings and prompt suggestions (#614)
 - **windows** Fix process detection when the Windows username contains non-ASCII characters or parentheses (#606, #615)
 - **privacy** Redact Basic authentication headers and secret access keys in logs and transcripts (#570, #571)
-
-<details>
-<summary>v2.21.0-beta.7 / v2.20.0</summary>
 
 ### v2.21.0-beta.7
 

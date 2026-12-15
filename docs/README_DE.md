@@ -327,6 +327,27 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.11
+
+**Neue Funktionen**
+- **ui** Zeigt jetzt auch in Nebengesprächen pro Antwort Fußzeilen-Statistiken zu Modell, Tokens, Cache-Anteil und geschätzten Kosten an (#657, PR #628)
+
+**Fehlerbehebungen**
+- **perf** Speichert Nutzungs- und Ereignis-Caches inkrementell in einer lokalen Datenbank statt bei jeder neuen Anfrage komplette Dateien neu zu schreiben, samt automatischer Migration und Sicherung alter Dateien (#658, PR #659)
+- **accounts** Unterstützt das ab Antigravity 2.40 eingeführte einheitliche Anmeldeformat für lokale, SSH- und WSL2-Umgebungen (PR #655)
+- **accounts** Erkennt lokale Kontowechsel ohne Kontingentabfragen und verhindert so falsch zugeordnete Nutzungsdaten bei mehreren Konten (#632, PR #633)
+- **ui** Öffnet das Übersichts-Overlay beim Gesprächswechsel in schmalen oder geteilten Fenstern nicht mehr automatisch über dem Chat (#654, PR #664)
+- **ui** Hält Zeilenhöhe und Darstellung der Seitenleisten-Gruppe für laufende und ungelesene Gespräche beim Scrollen langer Listen stabil (PR #630)
+- **composer** Verwendet eine bereits vorliegende Eingabevorhersage beim erneuten Fokussieren des Eingabefelds weiter, statt sie neu zu berechnen (#652)
+- **subagents** Behält beim Fortsetzen langer externer Subagent-Sitzungen die gemessene Kontextgröße bei, vermeidet unnötige Komprimierung und beschleunigt große Komprimierungen durch begrenzte Parallelisierung (#634)
+- **subagents** Behält den Hinweis beim Erreichen des Schrittlimits externer Subagenten bei und zeigt nach dem Fortsetzen die Laufzeit des aktuellen Durchlaufs statt der Gesamtzeit an (#635, PR #639)
+- **update** Verbessert Windows-Updates in der App durch stabilen Laufzeit-Fallback, Übernahme von Proxy-Umgebungsvariablen und längere Download-Timeouts bei langsamen Verbindungen (#626, PR #631)
+- **windows** Behebt fehlgeschlagene Hintergrund-Weck-Hooks unter Windows und repariert veraltete Hooks beim Start automatisch (PR #629)
+- **wsl** Öffnet beim Befehl Im Ordner anzeigen unter WSL das passende Verzeichnis im Windows-Explorer (#650)
+- **ssh** Verlängert das Timeout für SSH-Remote-Statistiken und fasst doppelte gleichzeitige Abrufe zusammen, um Fehlermeldungen bei langsamen Leitungen zu reduzieren (#636)
+- **macos** Verhindert, dass lokale macOS-Desktopfenster wegen vererbter SSH-Umgebungsvariablen fälschlich als SSH-Remote-Sitzung erkannt werden (PR #663)
+- **i18n** Präzisiert chinesische und englische Beschriftungen für Worktree- und Gesprächsaktionen und behebt fehlende Übersetzungs-Fallbacks sowie Pluralformen (PR #641, PR #642)
+
 ### v2.21.0-beta.10
 
 **Fehlerbehebungen**
@@ -341,6 +362,9 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 **Fehlerbehebungen**
 - **macos** Behält Debug-Port- und Proxy-Startparameter beim automatischen Neustart oder Kontowechsel unter macOS bei, um wiederholte Neustarts zu verhindern (#623)
 - **perf** Pausiert die Leuchtanimation im Eingabefeld bei ausgeblendetem Tab, außerhalb des sichtbaren Bereichs oder ohne Fensterfokus und hält das Bildratenlimit ein, um die GPU-Last zu senken (#625)
+
+<details>
+<summary>v2.21.0-beta.8 / v2.20.0</summary>
 
 ### v2.21.0-beta.8
 
@@ -359,9 +383,6 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **i18n** Wendet eigene Übersetzungen (`custom-i18n.json`) nun auch auf Begrüßungen und Vorschläge der Startseite an (#614)
 - **windows** Behebt die Prozesserkennung, wenn der Windows-Benutzername Nicht-ASCII-Zeichen oder Klammern enthält (#606, #615)
 - **privacy** Schwärzt Basic-Authentifizierungsheader und geheime Zugriffsschlüssel (#570, #571)
-
-<details>
-<summary>v2.21.0-beta.7 / v2.20.0</summary>
 
 ### v2.21.0-beta.7
 

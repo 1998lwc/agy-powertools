@@ -327,6 +327,27 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.11
+
+**Novos recursos**
+- **ui** Exibe estatísticas por turno (modelo, tokens, taxa de cache e custo estimado) no rodapé das respostas em conversas secundárias (#657, PR #628)
+
+**Correções**
+- **perf** Armazena os caches de uso e eventos de forma incremental em banco de dados local em vez de reescrever arquivos inteiros a cada nova requisição, com migração automática e backup dos arquivos antigos (#658, PR #659)
+- **accounts** Oferece suporte ao formato unificado de credenciais do Antigravity 2.40+ em ambientes locais, SSH e WSL2 (PR #655)
+- **accounts** Detecta trocas locais de conta sem depender de consultas de cota, evitando mistura de estatísticas entre contas (#632, PR #633)
+- **ui** Deixa de abrir automaticamente a sobreposição de Visão geral sobre o chat ao alternar conversas em janelas estreitas ou divididas (#654, PR #664)
+- **ui** Mantém estáveis a altura das linhas e o estilo do grupo de conversas em execução e não lidas na barra lateral ao rolar listas longas (PR #630)
+- **composer** Reaproveita a previsão de intenção já pronta ao clicar novamente no campo de entrada em vez de recalculá-la (#652)
+- **subagents** Preserva o tamanho real do contexto ao retomar sessões longas de subagentes externos para evitar compactações desnecessárias e acelera grandes compactações com resumo paralelo limitado (#634)
+- **subagents** Mantém o aviso ao atingir o limite de etapas em subagentes externos e exibe a duração da execução atual ao retomar em vez do tempo acumulado da sessão (#635, PR #639)
+- **update** Melhora a atualização interna no Windows preservando o ambiente de reserva, respeitando variáveis de proxy e ampliando tempos limite de download em redes lentas (#626, PR #631)
+- **windows** Corrige falhas nos ganchos de ativação em segundo plano no Windows e repara ganchos antigos automaticamente ao iniciar (PR #629)
+- **wsl** Abre o diretório correspondente no Explorador de Arquivos do Windows ao revelar pastas a partir do WSL (#650)
+- **ssh** Estende o tempo limite para atualizar estatísticas remotas via SSH e combina requisições simultâneas duplicadas para reduzir erros falsos (#636)
+- **macos** Evita tratar janelas locais do macOS como sessões SSH remotas quando variáveis SSH do terminal são herdadas (PR #663)
+- **i18n** Refina rótulos em chinês e inglês para diferenciar ações de worktree e conversa, e corrige traduções de reserva e formas no plural (PR #641, PR #642)
+
 ### v2.21.0-beta.10
 
 **Correções**
@@ -341,6 +362,9 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 **Correções**
 - **macos** Preserva os argumentos de depuração e proxy ao reiniciar automaticamente ou trocar de conta no macOS para evitar reinicializações repetidas (#623)
 - **perf** Pausa a animação luminosa do campo de entrada quando a aba está oculta, fora da tela ou sem foco e respeita o limite de quadros por segundo para reduzir o uso de GPU (#625)
+
+<details>
+<summary>v2.21.0-beta.8 / v2.20.0</summary>
 
 ### v2.21.0-beta.8
 
@@ -359,9 +383,6 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **i18n** Aplica o dicionário personalizado (`custom-i18n.json`) às saudações e sugestões da tela inicial (#614)
 - **windows** Corrige a detecção de processos quando o nome de usuário do Windows contém caracteres não ASCII ou parênteses (#606, #615)
 - **privacy** Mascara cabeçalhos de autenticação Basic e chaves secretas de acesso (#570, #571)
-
-<details>
-<summary>v2.21.0-beta.7 / v2.20.0</summary>
 
 ### v2.21.0-beta.7
 

@@ -327,6 +327,27 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.11
+
+**Tính năng mới**
+- **ui** Hiển thị thống kê cuối mỗi lượt trả lời (mô hình, token, tỷ lệ bộ nhớ đệm và chi phí ước tính) trong hội thoại phụ (#657, PR #628)
+
+**Sửa lỗi**
+- **perf** Chuyển bộ nhớ đệm mức sử dụng và sự kiện sang lưu tăng dần bằng cơ sở dữ liệu cục bộ thay vì ghi lại toàn bộ tệp sau mỗi yêu cầu mới, tự động chuyển đổi và giữ bản sao lưu tệp cũ (#658, PR #659)
+- **accounts** Hỗ trợ định dạng thông tin đăng nhập hợp nhất từ Antigravity 2.40 trở lên cho môi trường cục bộ, SSH và WSL2 (PR #655)
+- **accounts** Nhận biết chuyển đổi tài khoản cục bộ mà không cần dựa vào yêu cầu làm mới hạn mức, tránh ghi nhầm mức sử dụng giữa các tài khoản (#632, PR #633)
+- **ui** Không còn tự động bật lớp phủ Tổng quan che nội dung trò chuyện khi chuyển hội thoại trong cửa sổ hẹp hoặc chia đôi (#654, PR #664)
+- **ui** Giữ ổn định chiều cao dòng và kiểu hiển thị cho nhóm đang chạy và chưa đọc ở thanh bên khi cuộn danh sách hội thoại dài (PR #630)
+- **composer** Giữ nguyên dự đoán ý định đã sẵn sàng khi bấm lại vào ô nhập thay vì tính lại và ghi đè (#652)
+- **subagents** Giữ lại kích thước ngữ cảnh đã đo khi tiếp tục phiên tác tử phụ bên ngoài dài để tránh nén nhầm, đồng thời tăng tốc nén ngữ cảnh lớn bằng xử lý song song có giới hạn (#634)
+- **subagents** Giữ thông báo khi tác tử phụ bên ngoài chạm giới hạn số bước và hiển thị thời lượng lượt chạy hiện tại thay vì tổng thời gian phiên khi tiếp tục (#635, PR #639)
+- **update** Cải thiện độ ổn định cập nhật trong ứng dụng trên Windows nhờ giữ cơ chế môi trường dự phòng, đọc biến môi trường proxy và kéo dài thời gian chờ tải trên mạng chậm (#626, PR #631)
+- **windows** Sửa lỗi móc đánh thức nền trên Windows và tự động khôi phục móc cũ khi khởi động (PR #629)
+- **wsl** Mở đúng thư mục tương ứng trong Windows File Explorer khi chọn mở thư mục chứa tệp từ môi trường WSL (#650)
+- **ssh** Kéo dài thời gian chờ làm mới thống kê SSH từ xa và gộp các yêu cầu trùng lặp chạy đồng thời để giảm báo lỗi sai (#636)
+- **macos** Tránh nhận nhầm cửa sổ macOS cục bộ là phiên SSH từ xa khi thừa hưởng biến môi trường SSH từ terminal (PR #663)
+- **i18n** Tinh chỉnh nhãn giao diện tiếng Trung và tiếng Anh để phân biệt rõ thao tác worktree và hội thoại, đồng thời sửa lỗi bản dịch dự phòng và số ít số nhiều (PR #641, PR #642)
+
 ### v2.21.0-beta.10
 
 **Sửa lỗi**
@@ -341,6 +362,9 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 **Sửa lỗi**
 - **macos** Giữ nguyên tham số cổng gỡ lỗi và proxy khi tự khởi động lại hoặc chuyển tài khoản trên macOS để tránh vòng lặp khởi động lại (#623)
 - **perf** Tạm dừng hiệu ứng ánh sáng ở ô nhập khi thẻ bị ẩn, cuộn ra khỏi khung nhìn hoặc cửa sổ mất tiêu điểm và tuân thủ giới hạn tốc độ khung hình để giảm tải GPU (#625)
+
+<details>
+<summary>v2.21.0-beta.8 / v2.20.0</summary>
 
 ### v2.21.0-beta.8
 
@@ -359,9 +383,6 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **i18n** Áp dụng từ điển tùy chỉnh (`custom-i18n.json`) cho lời chào và gợi ý trên màn hình chính (#614)
 - **windows** Sửa lỗi phát hiện tiến trình khi tên người dùng Windows chứa ký tự không phải ASCII hoặc dấu ngoặc (#606, #615)
 - **privacy** Che giấu thêm tiêu đề xác thực Basic và khóa truy cập bí mật (#570, #571)
-
-<details>
-<summary>v2.21.0-beta.7 / v2.20.0</summary>
 
 ### v2.21.0-beta.7
 

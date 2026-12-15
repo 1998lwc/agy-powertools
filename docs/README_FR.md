@@ -327,6 +327,27 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.11
+
+**Nouveautés**
+- **ui** Afficher les statistiques par tour (modèle, tokens, taux de cache et coût estimé) en pied de réponse dans les conversations secondaires (#657, PR #628)
+
+**Corrections**
+- **perf** Enregistrer les caches d'utilisation et d'événements de façon incrémentale dans une base locale au lieu de réécrire des fichiers entiers à chaque requête, avec migration automatique et sauvegarde des anciens fichiers (#658, PR #659)
+- **accounts** Prendre en charge le format unifié des identifiants d'Antigravity 2.40+ en local, en SSH et sous WSL2 (PR #655)
+- **accounts** Détecter les changements de compte locaux sans dépendre des requêtes de quota afin d'éviter le mélange des statistiques entre comptes (#632, PR #633)
+- **ui** Ne plus ouvrir automatiquement le panneau Aperçu en superposition au-dessus du chat lors du changement de conversation dans une fenêtre étroite ou divisée (#654, PR #664)
+- **ui** Préserver la hauteur et le style des lignes du groupe En cours et Non lus dans la barre latérale lors du défilement de longues listes (#630)
+- **composer** Réutiliser la prédiction d'intention déjà prête en recliquant dans la zone de saisie au lieu de la recalculer (#652)
+- **subagents** Conserver la taille de contexte mesurée lors de la reprise de longs sous-agents externes pour éviter des compressions inutiles et accélérer les grandes compressions en parallèle (#634)
+- **subagents** Conserver l'avis de limite d'étapes lorsqu'un sous-agent externe atteint son plafond et afficher la durée de l'exécution en cours lors d'une reprise (#635, PR #639)
+- **update** Fiabiliser la mise à jour intégrée sous Windows en préservant le moteur de secours, les variables de proxy et des délais de téléchargement plus adaptés aux connexions lentes (#626, PR #631)
+- **windows** Corriger les échecs de réveil en arrière-plan sous Windows et réparer automatiquement les anciens scripts au démarrage (PR #629)
+- **wsl** Ouvrir le dossier correspondant dans l'Explorateur Windows lors de l'action Afficher dans le dossier sous WSL (#650)
+- **ssh** Allonger le délai d'actualisation des statistiques SSH distantes et regrouper les requêtes simultanées identiques pour limiter les faux messages d'erreur (#636)
+- **macos** Éviter de considérer une fenêtre macOS locale comme une session SSH distante lorsque des variables SSH de terminal sont héritées (PR #663)
+- **i18n** Affiner les libellés chinois et anglais pour clarifier les actions de worktree et de conversation, et corriger les replis de traduction et formes plurielles (PR #641, PR #642)
+
 ### v2.21.0-beta.10
 
 **Corrections**
@@ -341,6 +362,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 **Corrections**
 - **macos** Conserver les paramètres de débogage et de proxy lors du redémarrage automatique ou du changement de compte sur macOS afin d'éviter les redémarrages répétés (#623)
 - **perf** Mettre en pause l'animation lumineuse du champ de saisie lorsque l'onglet est masqué, hors écran ou inactif, et respecter la limite d'images par seconde pour réduire la charge GPU (#625)
+
+<details>
+<summary>v2.21.0-beta.8 / v2.20.0</summary>
 
 ### v2.21.0-beta.8
 
@@ -359,9 +383,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **i18n** Appliquer le dictionnaire personnalisé (`custom-i18n.json`) aux messages d'accueil et suggestions de la page d'accueil (#614)
 - **windows** Corriger la détection des processus lorsque le nom d'utilisateur Windows contient des caractères non ASCII ou des parenthèses (#606, #615)
 - **privacy** Masquer les en-têtes d'authentification Basic et les clés secrètes d'accès (#570, #571)
-
-<details>
-<summary>v2.21.0-beta.7 / v2.20.0</summary>
 
 ### v2.21.0-beta.7
 
