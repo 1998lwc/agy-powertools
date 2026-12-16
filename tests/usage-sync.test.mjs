@@ -1487,7 +1487,7 @@ test('a sync config change drops cached peers immediately and removes only uncon
   assert.equal(statSafeExists(join(oldDir, removed.deviceId + '.json')), true);
 });
 
-test('extraAcpDirs retains ACP/kettu peer usage across status, refreshPeers, syncNow, mergedDashboard and invalidates merged attribution', async t => {
+test('extraAcpDirs retains ACP peer usage across status, refreshPeers, syncNow, mergedDashboard and invalidates merged attribution', async t => {
   const root = mkdtempSync(join(tmpdir(), 'agy-sync-extra-acp-'));
   const dataDir = join(root, 'plugin-data');
   const appDataDir = join(root, 'app-data');
@@ -1500,7 +1500,7 @@ test('extraAcpDirs retains ACP/kettu peer usage across status, refreshPeers, syn
     {
       id: 'req-acp-1',
       source: 'acp',
-      conversationId: 'conv-acp',
+      conversationId: 'conv-acp-1',
       timestampMs: now - 5000,
       model: 'ACP Model',
       inputTokens: 100,
@@ -1508,13 +1508,14 @@ test('extraAcpDirs retains ACP/kettu peer usage across status, refreshPeers, syn
       acpLabel: 'Claude Code'
     },
     {
-      id: 'req-kettu-1',
-      source: 'kettu',
-      conversationId: 'conv-kettu',
+      id: 'req-acp-2',
+      source: 'acp',
+      conversationId: 'conv-acp-2',
       timestampMs: now - 4000,
-      model: 'Kettu Model',
+      model: 'ACP Model 2',
       inputTokens: 80,
-      outputTokens: 10
+      outputTokens: 10,
+      acpLabel: 'Custom ACP'
     }
   ], { deviceId: 'peer-acp', deviceName: 'ACP-Peer', now });
   writePeerSnapshot(syncDir, 'device-peer-acp.json', buildPeerSnapshot({
@@ -1541,7 +1542,7 @@ test('extraAcpDirs retains ACP/kettu peer usage across status, refreshPeers, syn
     await coordinator.flushPendingSync().catch(() => {});
     rmSync(root, { recursive: true, force: true });
   });
-  const expectedIds = ['req-acp-1', 'req-kettu-1'];
+  const expectedIds = ['req-acp-1', 'req-acp-2'];
 
   const status = await coordinator.status();
   assert.equal(status.peers.find(peer => peer.deviceId === 'peer-acp')?.requestCount, 2);
