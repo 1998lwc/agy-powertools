@@ -1866,6 +1866,17 @@ test('userBubbleStrength updates CSS variables and readable foreground contrast,
   assert.ok(panelsSrc.includes('grid-auto-columns:72px'));
   assert.ok(panelsSrc.includes('width:72px;height:21px;padding:0 6px;border-radius:6px;font-size:11px;white-space:nowrap'));
 
+  response.isConnected = false;
+  p.document.querySelectorAll = () => [];
+  await p.context.__agyPowertools.syncSettings({ language: 'en' });
+  assert.equal(mainSpan.textContent, 'Worked for 8m 28s');
+  assert.equal(updSpan.textContent, '\u00b7 4 updates');
+  assert.equal(attrs.has('data-tooltip-id'), false);
+  response.isConnected = true;
+  p.document.querySelectorAll = sel => sel === '[data-testid="agent-response"]' ? [response] : [];
+  await p.context.__agyPowertools.syncSettings({ language: 'zh-CN' });
+  assert.equal(attrs.get('data-tooltip-id'), 'agy-completed-conv-worked-1');
+
   // Dispose restores both split worked-for spans and clears bubble CSS vars
   p.context.__agyPowertools.dispose();
   assert.equal(mainSpan.textContent, 'Worked for 8m 28s');
