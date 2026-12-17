@@ -1804,6 +1804,15 @@ test('Issue #693: detached recovery worker rolls back an interrupted verifying i
   assert.equal(existsSync(captured.plan.job), false);
 });
 
+function detachPlan(fixture, overrides = {}) {
+  const plan = {
+    format: 1, home: fixture.home, expectedRoot: fixture.paths.root, expectedAppRoot: fixture.paths.appRoot,
+    version: '2.99.0', job: fixture.job, lockNonce: fixture.plan.lockNonce, ...overrides
+  };
+  atomicJson(fixture.planPath, plan);
+  return plan;
+}
+
 test('Issue #693: recoverUpdateJob handles a crashed recover-install worker and preserves metadata', async t => {
   const fixture = workerFixture(t);
   const id = '11111111-2222-3333-4444-555555555555';
