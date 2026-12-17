@@ -185,7 +185,11 @@ if (isDirectRun) {
     home: paths.home,
     onStatus: message => console.log(`[${new Date().toISOString()}] ${message}`),
     onCompatibilityError(info) {
-      void compatRecovery.report(info).catch(() => {});
+      void compatRecovery.report(info).then(res => {
+        if (res && res.action && res.action !== 'skip') {
+          void stop.syncCompatNotice?.().catch(() => {});
+        }
+      }, () => {});
     },
     onCompatibilityRecovered() {
       compatRecovery.reset();
@@ -282,6 +286,9 @@ if (isDirectRun) {
       if (prev.betaThinkingTranslate && !next.betaThinkingTranslate) stop.purgeTranslateCache?.();
       if ((prev.officePreview && !next.officePreview) || (prev.enabled && !next.enabled)) stop.disposeOfficePreview?.();
       stop.syncTitleRenamer?.();
+      if (prev.enabled !== next.enabled || prev.language !== next.language || prev.updateChannel !== next.updateChannel) {
+        void stop.syncCompatNotice?.().catch(() => {});
+      }
       if (next.currency && next.currency !== 'USD') void fxStore.refresh({ currency: next.currency }).catch(() => {});
       return next;
     },
