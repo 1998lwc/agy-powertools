@@ -5288,3 +5288,80 @@ test('Issue #739: command review prompt header Allow ...? and option No localize
   assert.equal(combinedOptionNode.nodeValue, 'No (tell the agent what to do instead)');
   assert.equal(proseNoNode.nodeValue, 'No');
 });
+
+test('Issue #748: Antigravity 2.42.0 native UI strings translate across all 13 languages without markdown leakage or middle dots', () => {
+  const makeEl = (tag, attrs = {}) => ({
+    nodeType: 1,
+    tagName: tag.toUpperCase(),
+    childNodes: [],
+    parentElement: null,
+    getAttribute: name => (Object.hasOwn(attrs, name) ? attrs[name] : null),
+    closest(selector) {
+      const parts = selector.split(',').map(s => s.trim()).filter(Boolean);
+      let cur = this;
+      while (cur) {
+        for (const part of parts) {
+          if (part === '[data-markdown-root]' && cur.getAttribute('data-markdown-root') !== null) return cur;
+        }
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+  });
+  const makeText = (value, parent) => {
+    const node = { nodeType: 3, nodeValue: value, isConnected: true, parentElement: parent };
+    parent.childNodes.push(node);
+    return node;
+  };
+  const samples = [
+    ['Preferences', '偏好设置', '偏好設定'],
+    ['Show tool arguments', '显示工具参数', '顯示工具參數'],
+    ['Hide tool arguments', '隐藏工具参数', '隱藏工具參數'],
+    ['Needs review', '待审查', '待審查']
+  ];
+  const uiNodes = samples.map(([en]) => makeText(en, makeEl('div')));
+  const mdRoot = makeEl('div', { 'data-markdown-root': '' });
+  const mdNodes = samples.map(([en]) => makeText(en, mdRoot));
+  const allNodes = [...uiNodes, ...mdNodes];
+  const doc = {
+    nodeType: 9,
+    body: makeEl('body'),
+    createTreeWalker() {
+      let i = 0;
+      return { nextNode: () => allNodes[i++] || null };
+    },
+    querySelectorAll: () => []
+  };
+  const context = vm.createContext({
+    document: doc,
+    NodeFilter: { SHOW_TEXT: 4 },
+    __agyToZhTw: toZhTw,
+    MutationObserver: class { observe() {} disconnect() {} }
+  });
+  vm.runInContext(readFileSync('lib/native-i18n.js', 'utf8'), context);
+  const { t } = context.__agyI18n;
+  const forbiddenDot = /[\u00b7\u2022\u2027\u30fb]/u;
+
+  for (let i = 0; i < samples.length; i++) {
+    const [en, zh, tw] = samples[i];
+    assert.equal(uiNodes[i].nodeValue, zh);
+    assert.equal(mdNodes[i].nodeValue, en);
+    assert.equal(t(en, 'zh-CN'), zh);
+    assert.equal(t(en, 'zh-TW'), tw);
+    assert.equal(t(en, 'en'), en);
+    for (const language of SUPPORTED_LANGUAGES) {
+      const pack = context.__agyLocalePack = getLocalePack(language);
+      const translated = t(en, language);
+      assert.ok(translated?.trim(), `${language}: ${en}`);
+      assert.doesNotMatch(translated, forbiddenDot, `${language}: ${en}`);
+      if (language !== 'en') assert.notEqual(translated, en, `${language}: untranslated ${en}`);
+      if (pack) assert.equal(translated, pack.entries[en], `${language}: pack.entries[${en}]`);
+    }
+  }
+
+  context.__agyLocalePack = null;
+  context.__agyLocalization.apply('en', true);
+  for (let i = 0; i < samples.length; i++) {
+    assert.equal(uiNodes[i].nodeValue, samples[i][0]);
+  }
+});
