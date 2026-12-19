@@ -544,4 +544,16 @@ test('estimateCost falls back bidirectionally between gemini-<name> and gemini-4
   // Direct non-4 rate must take precedence over gemini-4-* when both exist.
   const withDirectNeon = [{ model: 'gemini-neon', input: 2, cache: 0.1, output: 10 }, ...rates];
   assert.equal(estimateCost(oneMInput('Gemini Neon (XHigh)'), withDirectNeon), 2);
+
+  // Built-in baseline snapshot must price Gemini Helium out of the box (Issue #763) and non-4 Carbon/Neon/Hydrogen.
+  const dir = mkdtempSync(join(tmpdir(), 'agy-helium-baseline-'));
+  try {
+    const snapRates = createPricingStore(dir).get().rates;
+    assert.equal(estimateCost(oneMInput('Gemini Helium (XHigh)'), snapRates), 1.5);
+    assert.equal(estimateCost(oneMInput('Gemini 4 Helium (XHigh)'), snapRates), 1.5);
+    assert.equal(estimateCost(oneMInput('Gemini Carbon (High)'), snapRates, { pricingMode: 'standard' }), 4);
+    assert.equal(estimateCost(oneMInput('Gemini Neon (XHigh)'), snapRates), 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
